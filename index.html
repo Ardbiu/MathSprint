@@ -13,8 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#11141c;--panel:#1a1f2b;--panel2:#252c3b;--text:#f2f4f8;--muted:#8b93a7;--acc:#ffb03b;--good:#4ade80;--keyp:#3a4560}
+:root{--bg:#11141c;--panel:#1a1f2b;--panel2:#252c3b;--text:#f2f4f8;--muted:#8b93a7;--acc:#ffb03b;--good:#4ade80;--bad:#f87171;--keyp:#3a4560}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -33,8 +34,14 @@ h2{font-size:24px;margin:6px 0 14px}
 .card{background:var(--panel);border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:0 0 10px}
 .muted{color:var(--muted);font-size:13px}
+.fl{font-weight:600}
+/* mode switch */
+.seg{display:flex;gap:4px;background:var(--panel);border-radius:13px;padding:4px;margin:4px 0 14px}
+.seg button{flex:1;appearance:none;border:0;border-radius:10px;padding:10px 4px;background:none;color:var(--muted);font-weight:600;font-size:15px}
+.seg button.on{background:var(--panel2);color:var(--text)}
 /* home = Zetamac settings + Start */
 .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.35}
+.sub b{color:var(--text);font-weight:600}
 .op{padding:12px 0;border-bottom:1px solid var(--panel2)}
 .op:last-child{border-bottom:0}
 .chk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}
@@ -44,13 +51,14 @@ h2{font-size:24px;margin:6px 0 14px}
 .rng input{width:50px;flex:0 0 auto;padding:8px 2px;border-radius:9px;border:1px solid #333b4d;background:var(--bg);color:var(--text);font:inherit;font-size:16px;text-align:center;-webkit-user-select:text;user-select:text}
 .rng.off{opacity:.35}
 .durRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-select{padding:9px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid #333b4d;font:inherit;font-size:16px}
-.tog{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--panel2)}
+select{padding:9px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid #333b4d;font:inherit;font-size:16px;max-width:62%}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--panel2)}
 .homeFoot{margin-top:auto;padding-top:6px}
 .homeFoot .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 /* game */
 .top{display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700}
 .top .s{color:var(--acc);min-width:60px;text-align:right}
+.top .warn{color:var(--bad)}
 .bar{height:4px;background:var(--panel2);border-radius:4px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);transform-origin:left}
 .problem{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:140px}
@@ -61,12 +69,41 @@ select{padding:9px;border-radius:9px;background:var(--bg);color:var(--text);bord
 .pad button{appearance:none;border:0;border-radius:16px;background:var(--panel2);color:var(--text);font-size:30px;font-weight:600;height:clamp(58px,9.5vh,78px)}
 .pad button.p{background:var(--keyp)}
 .pad button.fn{font-size:20px;color:var(--muted)}
+/* optiver test */
+.oq{font-size:clamp(32px,9.5vw,50px);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1.25;padding:0 4px}
+.qm{display:inline-block;min-width:1em;padding:0 .14em;border:2px dashed var(--acc);border-radius:8px;color:var(--acc);line-height:1.1}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.74em;line-height:1.05;margin:0 .06em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding:0 .14em .04em}
+.fr>span:last-child{padding:.04em .14em 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{appearance:none;border:0;border-radius:16px;background:var(--panel2);color:var(--text);font-size:clamp(22px,6.4vw,30px);font-weight:600;height:clamp(78px,12.5vh,104px);position:relative;font-variant-numeric:tabular-nums;padding:0 6px;overflow:hidden}
+.opts button .fr{font-size:.88em}
+.opts button i{position:absolute;top:7px;left:10px;font-size:12px;font-style:normal;color:var(--muted);font-weight:700}
+.opts button.p,.pad4 button.p{background:var(--keyp)}
+.pad4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pad4 button{appearance:none;border:0;border-radius:14px;background:var(--panel2);color:var(--text);font-size:27px;font-weight:600;height:clamp(54px,8.6vh,72px)}
+.pad4 button.fn{font-size:23px;color:var(--muted)}
+.pad4 button.go{grid-column:span 2;background:var(--acc);color:#1a1306;font-size:20px;font-weight:700}
+.pad4 button.go.p{filter:brightness(.85);background:var(--acc)}
+.pad4 button.go.dim{opacity:.45}
+.oskip{margin-top:10px;padding:13px;font-size:16px}
 /* results */
 .resMid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.resTop{text-align:center;padding:14px 0 12px}
 .big{font-size:110px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .big.pop{animation:pop .45s ease-out}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
 .pb{color:var(--good);font-weight:700;min-height:24px;margin-top:8px}
+.passbar{position:relative;height:10px;background:var(--panel2);border-radius:6px;margin:16px 0 6px}
+.passbar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:6px}
+.passbar u{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--text)}
+.passbar u span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.rev td{font-size:17px;vertical-align:middle}
+.rev td.n{color:var(--muted);font-size:12px;width:22px}
+.rev .bad{color:var(--bad);text-align:right;white-space:nowrap}
+.rev .ok{color:var(--good);text-align:right;white-space:nowrap}
+.rev th{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:0 2px 6px}
+.rev th:nth-child(2){text-align:left}
 /* progress */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stats b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
@@ -75,6 +112,9 @@ select{padding:9px;border-radius:9px;background:var(--bg);color:var(--text);bord
 .chart div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
 .chart div.empty{background:var(--panel2);opacity:1}
 .chart div.today{background:var(--good)}
+.cw{position:relative}
+.pl{position:absolute;left:0;right:0;border-top:1px dashed var(--text);opacity:.55;pointer-events:none}
+.pl span{position:absolute;right:0;top:-15px;font-size:11px}
 .axis{display:flex;justify-content:space-between;margin-top:6px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 td{padding:7px 2px;border-bottom:1px solid var(--panel2)}
@@ -84,40 +124,81 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 
-<!-- HOME: Zetamac-style settings, then Start -->
+<!-- HOME: pick a mode, its settings, then Start -->
 <section id="home" class="screen on scroll">
   <div class="nav">
     <h1>Math Sprint</h1>
     <button class="link" data-go="progress">Progress ›</button>
   </div>
-  <p class="sub">Two minutes to solve as many problems as you can. It moves on the instant you're right.</p>
+  <div class="seg" id="modeSeg">
+    <button data-mode="sprint">Sprint</button>
+    <button data-mode="opt">Optiver 80 in 8</button>
+  </div>
 
-  <div class="card">
-    <div class="op">
-      <label class="chk"><input type="checkbox" id="opAdd"> Addition</label>
-      <div class="rng" id="rngA">(<input id="a1" inputmode="numeric"> to <input id="a2" inputmode="numeric">) + (<input id="a3" inputmode="numeric"> to <input id="a4" inputmode="numeric">)</div>
+  <div id="sprintSet">
+    <p class="sub">Two minutes to solve as many problems as you can. It moves on the instant you're right.</p>
+    <div class="card">
+      <div class="op">
+        <label class="chk"><input type="checkbox" id="opAdd"> Addition</label>
+        <div class="rng" id="rngA">(<input id="a1" inputmode="numeric"> to <input id="a2" inputmode="numeric">) + (<input id="a3" inputmode="numeric"> to <input id="a4" inputmode="numeric">)</div>
+      </div>
+      <div class="op">
+        <label class="chk"><input type="checkbox" id="opSub"> Subtraction</label>
+        <div class="rng" id="rngS">Addition problems in reverse.</div>
+      </div>
+      <div class="op">
+        <label class="chk"><input type="checkbox" id="opMul"> Multiplication</label>
+        <div class="rng" id="rngM">(<input id="m1" inputmode="numeric"> to <input id="m2" inputmode="numeric">) × (<input id="m3" inputmode="numeric"> to <input id="m4" inputmode="numeric">)</div>
+      </div>
+      <div class="op">
+        <label class="chk"><input type="checkbox" id="opDiv"> Division</label>
+        <div class="rng" id="rngD">Multiplication problems in reverse.</div>
+      </div>
     </div>
-    <div class="op">
-      <label class="chk"><input type="checkbox" id="opSub"> Subtraction</label>
-      <div class="rng" id="rngS">Addition problems in reverse.</div>
+    <div class="card">
+      <div class="durRow">
+        <span class="fl">Duration</span>
+        <select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="300">300 seconds</option><option value="600">600 seconds</option></select>
+      </div>
     </div>
-    <div class="op">
-      <label class="chk"><input type="checkbox" id="opMul"> Multiplication</label>
-      <div class="rng" id="rngM">(<input id="m1" inputmode="numeric"> to <input id="m2" inputmode="numeric">) × (<input id="m3" inputmode="numeric"> to <input id="m4" inputmode="numeric">)</div>
+  </div>
+
+  <div id="optSet" hidden>
+    <p class="sub"><b>80 questions in 8 minutes</b>, no calculator: whole numbers, decimals, fractions, percentages and missing numbers, getting harder as you go. Each answer locks in: no going back, no feedback until the end.</p>
+    <div class="card">
+      <div class="durRow">
+        <span class="fl">Answers</span>
+        <select id="oMode"><option value="mc">Multiple choice (4)</option><option value="typed">Typed in</option></select>
+      </div>
+      <div class="tog">
+        <span class="fl">Wrong answer</span>
+        <select id="oPen"><option value="1">−1 point</option><option value="2">−2 points</option><option value="0">No penalty</option></select>
+      </div>
+      <div class="tog">
+        <span class="fl">Allow skipping</span>
+        <label class="chk" style="font-size:15px;color:var(--muted)"><input type="checkbox" id="oSkipOk"> on</label>
+      </div>
+      <div class="tog">
+        <span class="fl">Questions</span>
+        <select id="oFocus">
+          <option value="all">Full test (real mix)</option>
+          <option value="add">Addition only</option>
+          <option value="sub">Subtraction only</option>
+          <option value="mul">Multiplication only</option>
+          <option value="div">Division only</option>
+          <option value="dec">Decimals only</option>
+          <option value="frac">Fractions only</option>
+          <option value="pct">Percentages only</option>
+          <option value="miss">Missing number only</option>
+        </select>
+      </div>
     </div>
-    <div class="op">
-      <label class="chk"><input type="checkbox" id="opDiv"> Division</label>
-      <div class="rng" id="rngD">Multiplication problems in reverse.</div>
-    </div>
+    <p class="muted" style="margin:-2px 2px 12px;line-height:1.4">Defaults match what candidates report most: 4 choices, −1 per wrong answer, no skipping. Scratch paper is usually allowed.</p>
   </div>
 
   <div class="card">
     <div class="durRow">
-      <span style="font-weight:600">Duration</span>
-      <select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="300">300 seconds</option><option value="600">600 seconds</option></select>
-    </div>
-    <div class="tog">
-      <span style="font-weight:600">Sound</span>
+      <span class="fl">Sound</span>
       <label class="chk" style="font-size:15px;color:var(--muted)"><input type="checkbox" id="snd"> on</label>
     </div>
   </div>
@@ -131,7 +212,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- GAME -->
+<!-- SPRINT GAME -->
 <section id="game" class="screen">
   <div class="top">
     <button class="link" id="quitBtn" style="font-size:15px">✕</button>
@@ -148,7 +229,7 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<!-- RESULTS -->
+<!-- SPRINT RESULTS -->
 <section id="results" class="screen">
   <div class="resMid">
     <div class="muted" id="rLabel">Score</div>
@@ -162,40 +243,134 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
+<!-- OPTIVER TEST -->
+<section id="ogame" class="screen">
+  <div class="top">
+    <button class="link" id="oQuit" style="font-size:15px">✕</button>
+    <div id="oTime">8:00</div>
+    <div class="s" id="oCount">1/80</div>
+  </div>
+  <div class="bar"><i id="oBar"></i></div>
+  <div class="problem"><div class="oq" id="oQ"></div><div class="a" id="oA"></div></div>
+  <div class="opts" id="oOpts">
+    <button data-o="0"></button><button data-o="1"></button><button data-o="2"></button><button data-o="3"></button>
+  </div>
+  <div class="pad4" id="oPad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="B" class="fn">⌫</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="/" class="fn">/</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="-" class="fn">±</button>
+    <button data-k="." class="fn">.</button><button data-k="0">0</button><button data-k="go" class="go" id="oGo">Next ›</button>
+  </div>
+  <button class="btn ghost oskip" id="oSkip">Skip</button>
+</section>
+
+<!-- OPTIVER RESULTS -->
+<section id="oresults" class="screen scroll">
+  <div class="resTop">
+    <div class="muted" id="orLabel">Net score</div>
+    <div class="big" id="orNet">0</div>
+    <div class="muted">out of 80</div>
+    <div class="pb" id="orPB"></div>
+  </div>
+  <div class="card">
+    <div class="stats">
+      <div><b id="orC" style="color:var(--good)">0</b><span>correct</span></div>
+      <div><b id="orW" style="color:var(--bad)">0</b><span>wrong</span></div>
+      <div><b id="orU">0</b><span>unanswered</span></div>
+    </div>
+    <p class="muted" id="orScoring" style="margin:10px 0 0;text-align:center"></p>
+  </div>
+  <div class="card">
+    <p class="lbl">Against the pass line</p>
+    <div class="passbar"><i id="orBar"></i><u id="orLine"><span>~55</span></u></div>
+    <p class="muted" id="orPassTxt" style="margin:8px 0 0;line-height:1.4"></p>
+  </div>
+  <div class="card">
+    <p class="lbl">Pace</p>
+    <p id="orPace" style="margin:0 0 6px;font-size:15px;line-height:1.4"></p>
+    <table id="orSeg"></table>
+  </div>
+  <div class="card">
+    <p class="lbl">By question type</p>
+    <table id="orCats"></table>
+  </div>
+  <div class="card">
+    <p class="lbl">Wrong answers</p>
+    <div id="orRev"></div>
+  </div>
+  <button class="btn" id="oAgain">Take another test</button>
+  <div style="display:flex;gap:10px;margin-top:10px;padding-bottom:10px">
+    <button class="btn ghost" data-go="home">Settings</button>
+    <button class="btn ghost" data-go="progress">Progress</button>
+  </div>
+</section>
+
 <!-- PROGRESS -->
 <section id="progress" class="screen scroll">
   <div class="nav"><button class="link" data-go="home">‹ <b>Back</b></button><span></span></div>
   <h2>Progress</h2>
-  <div class="card">
-    <p class="lbl">Today</p>
-    <div class="stats">
-      <div><b id="pTodayBest">–</b><span>best</span></div>
-      <div><b id="pTodayAvg">–</b><span>average</span></div>
-      <div><b id="pTodayRuns">0</b><span>runs</span></div>
+  <div class="seg" id="pSeg">
+    <button data-pm="sprint">Sprint</button>
+    <button data-pm="opt">Optiver 80 in 8</button>
+  </div>
+
+  <div id="pSprint">
+    <div class="card">
+      <p class="lbl">Today</p>
+      <div class="stats">
+        <div><b id="pTodayBest">–</b><span>best</span></div>
+        <div><b id="pTodayAvg">–</b><span>average</span></div>
+        <div><b id="pTodayRuns">0</b><span>runs</span></div>
+      </div>
     </div>
-  </div>
-  <div class="card">
-    <p class="lbl">Daily best · last 30 days</p>
-    <div class="chart" id="pChart"></div>
-    <div class="axis muted"><span id="pAxisL"></span><span>today</span></div>
-  </div>
-  <div class="card">
-    <div class="stats">
-      <div><b id="pAllBest">–</b><span>all-time best</span></div>
-      <div><b id="pStreak">0</b><span>day streak</span></div>
-      <div><b id="pTotal">0</b><span>total runs</span></div>
+    <div class="card">
+      <p class="lbl">Daily best · last 30 days</p>
+      <div class="chart" id="pChart"></div>
+      <div class="axis muted"><span id="pAxisL"></span><span>today</span></div>
     </div>
+    <div class="card">
+      <div class="stats">
+        <div><b id="pAllBest">–</b><span>all-time best</span></div>
+        <div><b id="pStreak">0</b><span>day streak</span></div>
+        <div><b id="pTotal">0</b><span>total runs</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="lbl">Speed by type · last 10 runs</p>
+      <table id="pOps"></table>
+      <p class="muted" style="margin:8px 0 0">The slowest type is the one to drill.</p>
+    </div>
+    <div class="card">
+      <p class="lbl">Recent days</p>
+      <table id="pDays"></table>
+    </div>
+    <p class="muted">Only runs on default settings are counted, so scores stay comparable.</p>
   </div>
-  <div class="card">
-    <p class="lbl">Speed by type · last 10 runs</p>
-    <table id="pOps"></table>
-    <p class="muted" style="margin:8px 0 0">The slowest type is the one to drill.</p>
+
+  <div id="pOpt" hidden>
+    <div class="card">
+      <div class="stats">
+        <div><b id="poBest">–</b><span>best net</span></div>
+        <div><b id="poAvg">–</b><span>avg of last 5</span></div>
+        <div><b id="poRuns">0</b><span>full tests</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="lbl">Net score · last 20 tests</p>
+      <div class="cw"><div class="chart" id="poChart"></div><div class="pl" id="poPL"><span>55</span></div></div>
+      <div class="axis muted"><span>older</span><span>latest</span></div>
+    </div>
+    <div class="card">
+      <p class="lbl">By question type · last 5 tests</p>
+      <table id="poCats"></table>
+      <p class="muted" style="margin:8px 0 0">Weakest first. Drill it by picking that type under Questions.</p>
+    </div>
+    <div class="card">
+      <p class="lbl">Recent tests</p>
+      <table id="poRecent"></table>
+    </div>
+    <p class="muted" style="line-height:1.4">Only full 80-question mixed tests count here. The ~55 line is the pass mark candidates commonly report; Optiver doesn't publish one, and 70+ is usually called competitive.</p>
   </div>
-  <div class="card">
-    <p class="lbl">Recent days</p>
-    <table id="pDays"></table>
-  </div>
-  <p class="muted">Only runs on default settings are counted, so scores stay comparable.</p>
 </section>
 
 <script>
@@ -207,13 +382,16 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
 let S=Object.assign(JSON.parse(JSON.stringify(DEF)),load('ms_settings',{}));
 let H=load('ms_history',[]);
 let SOUND=load('ms_sound',true);
+let MODE=load('ms_mode','sprint')==='opt'?'opt':'sprint';
 const isDef=s=>s.add&&s.sub&&s.mul&&s.div&&s.dur===120&&s.a.join()===DEF.a.join()&&s.m.join()===DEF.m.join();
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 const defRuns=()=>H.filter(h=>h.def);
+const mmss=ms=>{const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-  if(id==='progress')paintProgress();
+  if(id==='progress')setPM(MODE);
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 
@@ -254,7 +432,22 @@ function sFinish(best){
 }
 function unlock(){ if(!SOUND||!audio())return; try{ if(!SILENT){SILENT=new Audio(silentWav());SILENT.setAttribute('playsinline','');SILENT.loop=true;SILENT.volume=0.01;} SILENT.play().catch(()=>{}); }catch{} const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0); }
 
-// ----- settings on the start page -----
+// ----- mode switch (Sprint / Optiver) -----
+function setMode(m){
+  MODE=m;save('ms_mode',m);
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  $('sprintSet').hidden=m!=='sprint';$('optSet').hidden=m!=='opt';
+  $('startBtn').textContent=m==='opt'?'Start 8-minute test':'Start';
+  paintNote();
+}
+document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+function paintNote(){
+  $('defNote').textContent=MODE==='opt'
+    ?(OS.focus==='all'?'Full test · counts in Progress':'Drill · not counted')
+    :(isDef(S)?'Default · counts in Progress':'Custom · not counted');
+}
+
+// ----- sprint settings on the start page -----
 const F={a:['a1','a2','a3','a4'],m:['m1','m2','m3','m4']};
 function paintSettings(){
   $('opAdd').checked=S.add;$('opSub').checked=S.sub;$('opMul').checked=S.mul;$('opDiv').checked=S.div;
@@ -262,7 +455,7 @@ function paintSettings(){
   $('rngA').classList.toggle('off',!S.add&&!S.sub);$('rngS').classList.toggle('off',!S.sub);
   $('rngM').classList.toggle('off',!S.mul&&!S.div);$('rngD').classList.toggle('off',!S.div);
   $('snd').checked=SOUND;
-  $('defNote').textContent=isDef(S)?'Default · counts in Progress':'Custom · not counted';
+  paintNote();
 }
 function readSettings(){
   const n=(id,f)=>{const v=parseInt($(id).value,10);return Number.isFinite(v)&&v>=0?v:f;};
@@ -273,11 +466,14 @@ function readSettings(){
   S.dur=parseInt($('dur').value,10)||120;
   save('ms_settings',S);paintSettings();
 }
-document.querySelectorAll('#home input:not(#snd),#dur').forEach(el=>el.addEventListener('change',readSettings));
+document.querySelectorAll('#sprintSet input,#dur').forEach(el=>el.addEventListener('change',readSettings));
 $('snd').addEventListener('change',()=>{SOUND=$('snd').checked;save('ms_sound',SOUND);if(SOUND){unlock();sCorrect(0);}});
-$('resetBtn').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));save('ms_settings',S);paintSettings();};
+$('resetBtn').onclick=()=>{
+  if(MODE==='opt'){OS={...OPT_DEF};save('ms_opt_settings',OS);paintOpt();}
+  else{S=JSON.parse(JSON.stringify(DEF));save('ms_settings',S);paintSettings();}
+};
 
-// ----- game -----
+// ----- sprint game -----
 const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 let G=null,timer=0;
 function makeProblem(prev){
@@ -336,7 +532,303 @@ function finish(){
   sFinish(newBest);
 }
 
+// ===================== Optiver 80 in 8 =====================
+const OPT_DEF={mode:'mc',pen:1,skip:false,focus:'all'};
+const CATS={add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Division',dec:'Decimals',frac:'Fractions',pct:'Percentages',miss:'Missing number'};
+const MIX={add:10,sub:9,mul:11,div:10,dec:16,frac:10,pct:5,miss:9}; // 80 questions per full test
+const OQ=80,ODUR=480000,PASS=55;
+const cleanOS=o=>({mode:o.mode==='typed'?'typed':'mc',pen:[0,1,2].includes(+o.pen)?+o.pen:1,skip:!!o.skip,focus:CATS[o.focus]?o.focus:'all'});
+let OS=cleanOS(Object.assign({},OPT_DEF,load('ms_opt_settings',{})));
+let OH=load('ms_opt_history',[]);
+
+// Exact fractions for every number, so 0.1 + 0.2 really is 0.3 and 2/4 equals 1/2.
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1;};
+const R=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d);return{n:n/g,d:d/g};};
+const Dz=(n,p)=>R(n,10**p);                       // n / 10^p, e.g. Dz(25,2) = 0.25
+const rAdd=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),rSub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),
+      rMul=(a,b)=>R(a.n*b.n,a.d*b.d),rDiv=(a,b)=>R(a.n*b.d,a.d*b.n);
+const rEq=(a,b)=>a.n===b.n&&a.d===b.d,rVal=a=>a.n/a.d,rKey=a=>a.n+'/'+a.d;
+const terminates=r=>{let d=r.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+const places=r=>{let p=0;while(p<9&&(r.n*10**p)%r.d!==0)p++;return p;};
+const commas=s=>s.replace(/^\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,','));
+function decStr(r){
+  const p=places(r);let s=String(Math.round(Math.abs(r.n)*10**p/r.d));
+  if(p){s=s.padStart(p+1,'0');s=s.slice(0,-p)+'.'+s.slice(-p);}
+  return (r.n<0?'−':'')+commas(s);
+}
+const fracH=r=>`${r.n<0?'−':''}<span class="fr"><span>${Math.abs(r.n)}</span><span>${r.d}</span></span>`;
+function fmt(r,kind){
+  if(kind==='pct')return fmt(r,'dec')+'%';
+  if(r.d===1)return (r.n<0?'−':'')+commas(String(Math.abs(r.n)));
+  if(kind!=='frac'&&terminates(r))return decStr(r);
+  return fracH(r);
+}
+const N=n=>fmt(R(n),'int');
+const pick=a=>a[Math.floor(Math.random()*a.length)],chance=p=>Math.random()<p;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nz=(lo,hi)=>{let n;do n=ri(lo,hi);while(n%10===0);return n;};            // no trailing zero, so 2.4 never shows as 2.40
+const pf=ds=>{const d=pick(ds);let n;do n=ri(1,d-1);while(gcd(n,d)!==1);return R(n,d);};      // proper fraction, lowest terms
+const imp=ds=>{const d=pick(ds);let n;do n=ri(d+1,2*d-1);while(gcd(n,d)!==1);return R(n,d);}; // improper fraction like 7/4
+const QM='<span class="qm">?</span>';
+
+// One generator per question type; l = difficulty 1..3. Each returns the question (HTML),
+// the exact answer, how to display answers (kind), and the classic mistakes for distractors.
+const GEN={
+  add(l){let a,b;
+    if(l===1){a=ri(100,999);b=ri(11,99);}else if(l===2){a=ri(100,999);b=ri(100,999);}else{a=ri(1000,9999);b=ri(100,4999);}
+    if(chance(.5))[a,b]=[b,a];
+    return{q:`${N(a)} + ${N(b)}`,ans:R(a+b),kind:'int'};},
+  sub(l){let a,b;
+    if(l===1){a=ri(100,999);b=ri(11,99);}else if(l===2){a=ri(300,999);b=ri(101,a-50);}
+    else{a=ri(1000,9999);b=ri(100,a-100);if(chance(.25))[a,b]=[b,a];}
+    return{q:`${N(a)} − ${N(b)}`,ans:R(a-b),kind:'int',neg:true};},
+  mul(l){let a,b;
+    if(l===1){a=ri(12,99);b=ri(3,9);}
+    else if(l===2){a=ri(12,99);b=chance(.3)?pick([15,25,35,45,75]):ri(12,99);}
+    else{const t=ri(0,2);if(t===0){a=ri(101,999);b=ri(3,9);}else if(t===1){a=ri(21,99);b=ri(21,99);}else{a=nz(12,99)*10;b=ri(3,9);}}
+    if(chance(.5))[a,b]=[b,a];
+    return{q:`${N(a)} × ${N(b)}`,ans:R(a*b),kind:'int',fa:[a,b]};},
+  div(l){let b,q;
+    if(l===1){b=ri(3,9);q=ri(12,99);}else if(l===2){b=ri(12,25);q=ri(12,60);}
+    else if(chance(.5)){b=ri(2,9)*pick([10,100]);q=ri(2,99)*pick([1,10]);}else{b=ri(13,39);q=ri(21,99);}
+    return{q:`${N(b*q)} ÷ ${N(b)}`,ans:R(q),kind:'int'};},
+  dec(l){const t=pick(l===1?['as','m','d']:['as','m','m','d','d']);let a,b;
+    if(t==='as'){
+      if(l===1){a=Dz(nz(11,999),1);b=Dz(nz(11,999),1);}
+      else if(l===2){a=Dz(nz(101,999),1);b=Dz(nz(101,9999),2);}
+      else{const p=pick([1,2,3]);a=Dz(nz(1001,9999),2);b=Dz(nz(101,p===3?9999:999),p);}
+      if(chance(.5))[a,b]=[b,a];
+      const plus=chance(.5);
+      if(!plus&&rVal(a)<rVal(b)&&(l<3||chance(.6)))[a,b]=[b,a];
+      return{q:`${fmt(a,'dec')} ${plus?'+':'−'} ${fmt(b,'dec')}`,ans:plus?rAdd(a,b):rSub(a,b),kind:'dec',neg:!plus};}
+    if(t==='m'){
+      if(l===1){a=pick([Dz(5,1),Dz(25,2),Dz(2,1),Dz(75,2),Dz(15,1),Dz(4,1),Dz(125,3)]);b=R(chance(.5)?ri(12,99):ri(2,9)*pick([10,100,1000]));}
+      else if(l===2){a=Dz(nz(11,99),1);b=chance(.5)?R(ri(3,9)):Dz(nz(11,49),1);}
+      else{a=Dz(nz(11,99),1);b=Dz(chance(.7)?nz(11,99):ri(1,9),2);}
+      if(chance(.5))[a,b]=[b,a];
+      return{q:`${fmt(a,'dec')} × ${fmt(b,'dec')}`,ans:rMul(a,b),kind:'dec'};}
+    let q;
+    if(l===1){b=Dz(ri(2,9),1);q=R(ri(2,30));}
+    else if(l===2){if(chance(.5)){b=Dz(ri(2,9),2);q=R(ri(3,99));}else{b=Dz(nz(11,99),1);q=R(ri(3,30));}}
+    else{b=chance(.5)?Dz(nz(11,49),1):R(ri(12,66));q=Dz(nz(11,99),1);}
+    return{q:`${fmt(rMul(b,q),'dec')} ÷ ${fmt(b,'dec')}`,ans:q,kind:'dec'};},
+  frac(l){const t=pick(['as','as','m','d','of']);let a,b;
+    if(t==='of'){
+      const f=l===1?pf([2,3,4,5,10]):l===2?pf([6,8,12]):pf([7,9,12,15,16]);
+      const base=f.d*(l===1?ri(2,20)*pick([1,10]):l===2?ri(5,50):ri(11,60));
+      return{q:`${fracH(f)} of ${N(base)}`,ans:rMul(f,R(base)),kind:'int',naive:[rDiv(R(base),f)]};}
+    if(t==='as'){
+      if(l===1){const d=pick([4,6,8,9,10,12]);a=pf([d]);b=pf([pick([2,3,4,5,6].filter(x=>d%x===0&&x<d))]);}
+      else if(l===2){do{a=pf([2,3,4,5,6,8]);b=pf([3,4,5,6,8,10]);}while(a.d===b.d);}
+      else{a=chance(.4)?imp([3,4,6]):pf([6,7,8,9,12]);b=pf([4,6,8,9,12,15]);}
+      if(chance(.5))[a,b]=[b,a];
+      const plus=chance(.5);
+      if(!plus&&rVal(a)<rVal(b)&&l<3)[a,b]=[b,a];
+      return{q:`${fracH(a)} ${plus?'+':'−'} ${fracH(b)}`,ans:plus?rAdd(a,b):rSub(a,b),kind:'frac',neg:!plus,
+        naive:plus&&a.d!==b.d?[R(a.n+b.n,a.d+b.d)]:[]};}
+    if(t==='m'){
+      a=l===1?pf([2,3,4,5]):pf([3,4,5,6,7,8,9]);
+      b=l===1?pf([3,4,5,6,8]):pf([4,5,6,8,9,10,12,14,15,16]);
+      return{q:`${fracH(a)} × ${fracH(b)}`,ans:rMul(a,b),kind:'frac',naive:[rDiv(a,b)]};}
+    a=l===1?pf([2,3,4,5,6]):pf([3,4,5,6,8,9,10,12]);b=l===1?pf([2,3,4,6,8]):pf([3,4,5,6,8,9]);
+    if(rEq(a,b))b=pf([7]);
+    return{q:`${fracH(a)} ÷ ${fracH(b)}`,ans:rDiv(a,b),kind:'frac',naive:[rMul(a,b),rDiv(b,a)]};},
+  pct(l){
+    if(l===3&&chance(.6)){
+      const P=R(pick([5,15,35,45,12.5,37.5,62.5,85,120,150,2.5])*10,10),base=pick([40,80,120,160,240,320,48,64,72,200,360]);
+      const X=rMul(P,R(base,100));
+      return{q:`${fmt(X,'dec')} is ${QM}% of ${N(base)}`,ans:P,kind:'pct'};}
+    let p,base;
+    if(l===1){p=pick([10,20,25,50,75,5,40]);base=ri(2,40)*pick([4,10,20]);}
+    else if(l===2){p=pick([15,35,45,12.5,60,30,65,85,2.5]);base=ri(12,400);}
+    else{p=pick([12.5,17.5,37.5,4.5,115,62.5]);base=ri(24,480);}
+    const P=R(p*10,10);
+    return{q:`${fmt(P,'dec')}% of ${N(base)}`,ans:rMul(P,R(base,100)),kind:'dec'};},
+  miss(l){let a,x,c,op,kind;const first=chance(.5);
+    if(l===1){kind='int';op=pick(['+','−','×','÷']);
+      if(op==='+'){a=R(ri(100,999));x=R(ri(11,999));c=rAdd(a,x);}
+      else if(op==='−'){if(first){a=R(ri(11,500));x=R(ri(a.n+10,999));c=rSub(x,a);}else{a=R(ri(200,999));x=R(ri(11,a.n-10));c=rSub(a,x);}}
+      else if(op==='×'){a=R(ri(3,12));x=R(ri(12,99));c=rMul(a,x);}
+      else if(first){a=R(ri(3,9));c=R(ri(12,99));x=rMul(a,c);}else{x=R(ri(3,12));c=R(ri(6,30));a=rMul(x,c);}}
+    else if(l===2){kind='dec';op=pick(['+','−','×','÷']);
+      if(op==='+'){a=Dz(nz(101,999),2);x=Dz(nz(11,999),1);c=rAdd(a,x);}
+      else if(op==='−'){if(first){a=Dz(nz(11,99),1);x=Dz(nz(1001,9999),2);c=rSub(x,a);}else{a=Dz(nz(1001,9999),2);x=Dz(nz(11,99),1);c=rSub(a,x);}}
+      else if(op==='×'){a=R(ri(12,99));x=Dz(nz(11,49),1);c=rMul(a,x);}
+      else if(first){a=Dz(ri(2,9),1);c=Dz(nz(11,299),1);x=rMul(a,c);}else{x=Dz(ri(2,9),1);c=R(ri(3,60));a=rMul(x,c);}}
+    else{kind='frac';op=pick(['+','−','×']);
+      a=pf([2,3,4,5,6,8]);x=chance(.6)?pf([3,4,6,8,12]):imp([3,4,6]);
+      if(op==='+'){c=rAdd(a,x);if(chance(.35)){c=pf([4,6,12]);x=rSub(c,a);}}
+      else if(op==='−')c=first?rSub(x,a):rSub(a,x);
+      else c=rMul(a,x);}
+    if(x.n===0||c.n===0)return null;
+    const A=fmt(a,kind),C=fmt(c,kind);
+    return{q:first?`${QM} ${op} ${A} = ${C}`:`${A} ${op} ${QM} = ${C}`,ans:x,kind,neg:op==='−'||kind==='frac'};},
+};
+
+// Three wrong options that look right: same last digit, one place off, a dropped carry,
+// a decimal point in the wrong spot, or the classic slip (adding tops and bottoms, flipping a fraction).
+function distract(g){
+  const a=g.ans,av=rVal(a),out=[],seen=new Set([rKey(a)]),flip=R(-a.n,a.d);
+  const ok=(r,allowFlip)=>{
+    if(!r||!Number.isFinite(r.n)||!Number.isFinite(r.d)||r.d===0||r.n===0||seen.has(rKey(r)))return false;
+    if(!allowFlip&&Math.sign(rVal(r))!==Math.sign(av))return false;
+    if(g.kind==='int'&&r.d!==1)return false;
+    if((g.kind==='dec'||g.kind==='pct')&&!terminates(r))return false;
+    return r.d<=144&&Math.abs(r.n)<1e8;
+  };
+  const push=(r,allowFlip)=>{if(out.length<3&&ok(r,allowFlip)){seen.add(rKey(r));out.push(r);}};
+  if(g.kind==='frac'&&a.d!==1){
+    const nv=shuffle([...(g.naive||[])]);if(nv.length&&chance(.7))push(nv[0]);
+    if(g.neg&&av<0&&chance(.5))push(flip,true);
+    shuffle([R(a.n+1,a.d),R(a.n-1,a.d),R(a.n,a.d+1),R(a.n,a.d-1),R(a.n+2,a.d),R(a.n-2,a.d),R(a.n*2,a.d),rAdd(a,R(1)),R(a.n+1,a.d+1),R(a.d,a.n)]).forEach(r=>push(r));
+  }else{
+    let s,tz=0;
+    if(a.d===1){let v=Math.abs(a.n);while(v%10===0&&tz<3){v/=10;tz++;}s=R(10**tz);}else s=R(1,10**Math.min(places(a),4));
+    const step=k=>rAdd(a,rMul(s,R(k)));
+    const same=shuffle([10,-10,20,-20,100,-100,30,-30].map(step));            // same last digit: can't shortcut on units
+    const near=shuffle([1,-1,2,-2,3,-3,4,-4,6,-6,9,-9,11,-11].map(step));
+    const slip=shuffle([rMul(a,R(10)),rDiv(a,R(10))]);                           // decimal point / zero count off by one
+    const extra=shuffle([...(g.fa||[]).map(f=>rAdd(a,R(chance(.5)?f:-f))),...(g.naive||[]),...(g.neg&&av<0?[flip]:[])]); // a sign flip only tempts when the answer is negative
+    if((g.kind==='dec'||g.kind==='pct'||tz>=2)&&chance(.45))push(slip[0]);
+    if(extra.length&&chance(.45))push(extra[0],rEq(extra[0],flip));
+    if(chance(.3))same.forEach(r=>push(r));
+    else{push(same[0]);push(same[1]);near.forEach(r=>push(r));}
+    [...same,...near,...slip].forEach(r=>push(r));
+  }
+  for(let k=1;out.length<3&&k<60;k++)push(rAdd(a,R(k%2?k:-k)));
+  return out;
+}
+
+function lvlAt(i){const r=Math.random(),p=i<20?[.7,1]:i<50?[.25,.8]:[.1,.5];return r<p[0]?1:r<p[1]?2:3;}
+function genQ(cat,l){for(let t=0;t<40;t++){const g=GEN[cat](l);if(g&&g.ans.n!==0){g.cat=cat;return g;}}}
+function buildTest(focus){
+  let cats=[];
+  if(focus==='all'){for(const[c,n]of Object.entries(MIX))for(let i=0;i<n;i++)cats.push(c);shuffle(cats);}
+  else cats=Array(OQ).fill(focus);
+  const seen=new Set();
+  return cats.map((c,i)=>{
+    let g;for(let t=0;t<25;t++){g=genQ(c,lvlAt(i));if(!seen.has(g.q))break;}
+    seen.add(g.q);g.opts=shuffle([g.ans,...distract(g)]);return g;
+  });
+}
+
+// typed answers: accepts 12.5, -3, 5/4 or any equal form (10/8 = 1.25 = 5/4)
+function parseNum(s){const m=/^(\d*)(?:\.(\d*))?$/.exec(s);if(!m||(!m[1]&&!m[2]))return null;const f=m[2]||'';return R(parseInt((m[1]||'0')+f,10),10**f.length);}
+function checkTyped(t,ans){
+  let s=t.replace(/[−–]/g,'-').replace(/,/g,'');const neg=s.startsWith('-');if(neg)s=s.slice(1);
+  let r;
+  if(s.includes('/')){const[x,y]=s.split('/');const p=parseNum(x),q=parseNum(y);if(!p||!q||q.n===0)return false;r=rDiv(p,q);}
+  else{r=parseNum(s);if(!r)return false;}
+  if(neg)r=R(-r.n,r.d);
+  if(rEq(r,ans))return true;
+  if(!terminates(ans)&&!s.includes('/')){const dp=(s.split('.')[1]||'').length;return dp>=2&&Math.abs(rVal(r)-rVal(ans))<0.006;}
+  return false;
+}
+
+// ----- Optiver settings -----
+function paintOpt(){$('oMode').value=OS.mode;$('oPen').value=String(OS.pen);$('oSkipOk').checked=OS.skip;$('oFocus').value=OS.focus;paintNote();}
+function readOpt(){OS=cleanOS({mode:$('oMode').value,pen:$('oPen').value,skip:$('oSkipOk').checked,focus:$('oFocus').value});save('ms_opt_settings',OS);paintNote();}
+['oMode','oPen','oSkipOk','oFocus'].forEach(id=>$(id).addEventListener('change',readOpt));
+
+// ----- Optiver test -----
+let O=null,otimer=0;
+function oStart(){
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  readOpt();unlock();
+  O={qs:buildTest(OS.focus),i:0,t0:performance.now(),res:[],typed:'',set:{...OS}};
+  const mc=O.set.mode==='mc';
+  $('oOpts').hidden=!mc;$('oPad').hidden=mc;$('oA').hidden=mc;$('oSkip').hidden=!O.set.skip;
+  showOQ();show('ogame');
+  clearInterval(otimer);otimer=setInterval(oTick,100);oTick();
+}
+function showOQ(){
+  const g=O.qs[O.i];O.qt=performance.now();O.lock=O.qt+150;O.typed='';
+  $('oQ').innerHTML=g.q;$('oCount').textContent=`${O.i+1}/${OQ}`;
+  if(O.set.mode==='mc')$('oOpts').querySelectorAll('button').forEach((b,k)=>b.innerHTML=`<i>${'ABCD'[k]}</i>${fmt(g.opts[k],g.kind)}`);
+  else paintTyped();
+}
+function paintTyped(){$('oA').textContent=O.typed.replace(/-/g,'−');$('oGo').classList.toggle('dim',!O.typed);}
+function oRecord(ok,given){
+  O.res.push({i:O.i,ok,given,ms:performance.now()-O.qt});
+  O.i++;
+  if(O.i>=OQ)oFinish();else showOQ();
+}
+const oReady=()=>O&&!O.done&&performance.now()>=O.lock;
+function oPick(k){if(!oReady())return;const g=O.qs[O.i];oRecord(rEq(g.opts[k],g.ans),fmt(g.opts[k],g.kind));}
+function oSkip(){if(!oReady()||!O.set.skip)return;oRecord(null,'');}
+function oKey(k){
+  if(!O||O.done)return;
+  if(k==='go'){if(!O.typed||!oReady())return;oRecord(checkTyped(O.typed,O.qs[O.i].ans),O.typed.replace(/-/g,'−'));return;}
+  if(k==='B')O.typed=O.typed.slice(0,-1);
+  else if(k==='-')O.typed=O.typed.startsWith('-')?O.typed.slice(1):'-'+O.typed;
+  else if(O.typed.length>=10)return;
+  else if(k==='.'){if(!O.typed.split('/').pop().includes('.'))O.typed+='.';}
+  else if(k==='/'){if(!O.typed.includes('/')&&/\d$/.test(O.typed))O.typed+='/';}
+  else O.typed+=k;
+  paintTyped();
+}
+function oTick(){
+  if(!O||O.done)return;
+  const left=Math.max(0,ODUR-(performance.now()-O.t0)),s=Math.ceil(left/1000);
+  $('oTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  $('oTime').classList.toggle('warn',left<60000);
+  $('oBar').style.transform=`scaleX(${left/ODUR})`;
+  if(left<=0)oFinish();
+}
+function oQuit(){
+  if(O&&!O.done&&!confirm("End this test? It won't be saved."))return;
+  clearInterval(otimer);O=null;show('home');
+}
+function oFinish(){
+  if(!O||O.done)return;
+  clearInterval(otimer);O.done=true;
+  const used=Math.min(ODUR,performance.now()-O.t0),res=O.res,set=O.set;
+  const correct=res.filter(r=>r.ok===true).length,wrong=res.filter(r=>r.ok===false).length;
+  const skipped=res.filter(r=>r.ok===null).length,unseen=OQ-res.length,net=correct-set.pen*wrong;
+  const cats={}; // type -> [correct, answered, ms, seen]
+  for(const r of res){const x=(cats[O.qs[r.i].cat]??=[0,0,0,0]);if(r.ok!==null){x[1]++;if(r.ok)x[0]++;}x[2]+=Math.round(r.ms);x[3]++;}
+  const full=set.focus==='all',prior=OH.filter(h=>h.full),prevBest=prior.length?Math.max(...prior.map(h=>h.net)):null;
+  const newBest=!!(full&&prior.length&&net>prevBest);
+  OH.push({t:Date.now(),net,correct,wrong,skipped,unseen,used:Math.round(used),mode:set.mode,pen:set.pen,skip:set.skip,focus:set.focus,full,cats});
+  if(OH.length>1000)OH=OH.slice(-1000);save('ms_opt_history',OH);
+
+  $('orNet').textContent=net;
+  $('orLabel').textContent=full?'Net score':`Net score · ${CATS[set.focus]} drill`;
+  $('orPB').textContent=!full?'':!prior.length?'First test: baseline set':newBest?`New best! Previous: ${prevBest}`:`Best: ${prevBest}`;
+  $('orC').textContent=correct;$('orW').textContent=wrong;$('orU').textContent=skipped+unseen;
+  $('orScoring').textContent=`+1 right, ${set.pen?'−'+set.pen+' wrong':'nothing off for wrong'} · ${set.mode==='mc'?'multiple choice':'typed answers'}${skipped?` · ${skipped} skipped`:''}`;
+  const pc=x=>Math.max(0,Math.min(100,x/OQ*100));
+  $('orBar').style.width=pc(net)+'%';$('orLine').style.left=pc(PASS)+'%';
+  $('orPassTxt').textContent=net>=70?'70 or more: the range people call competitive.'
+    :net>=PASS?`At or above the ~${PASS} line candidates commonly report. Push toward 70.`
+    :`${PASS-net} short of the ~${PASS} line candidates commonly report (Optiver doesn't publish one).`;
+  const reached=res.length,per=used/1000/Math.max(1,reached);
+  $('orPace').innerHTML=`Reached <b>${reached}</b> of 80 in ${mmss(used)}: <b>${per.toFixed(1)} s</b> per question. Finishing all 80 takes 6.0 s each.`;
+  const segs=[[0,20],[20,50],[50,80]].map(([lo,hi])=>{const rs=res.filter(r=>r.i>=lo&&r.i<hi);return{lo,hi,rs};}).filter(x=>x.rs.length);
+  $('orSeg').innerHTML=segs.map(({lo,hi,rs})=>{const c=rs.filter(r=>r.ok).length,a=rs.filter(r=>r.ok!==null).length;
+    return `<tr><td>Q${lo+1}–${hi}</td><td class="r">${(avg(rs.map(r=>r.ms))/1000).toFixed(1)} s each · ${c}/${a} right</td></tr>`;}).join('');
+  const rows=Object.entries(cats).map(([c,[k,a,ms,n]])=>({c,k,a,acc:a?k/a:0,s:ms/n/1000})).sort((x,y)=>x.acc-y.acc||y.s-x.s);
+  $('orCats').innerHTML=rows.map((r,i)=>`<tr><td>${CATS[r.c]}${i===0&&rows.length>1&&r.acc<1?' <span style="color:var(--acc)">← weakest</span>':''}</td><td class="r">${r.k}/${r.a} · ${r.s.toFixed(1)} s</td></tr>`).join('')||'<tr><td class="muted">No answers.</td></tr>';
+  const bad=res.filter(r=>r.ok===false);
+  $('orRev').innerHTML=bad.length
+    ?`<table class="rev"><tr><th></th><th>Question</th><th>You</th><th>Answer</th></tr>${bad.map(r=>{const g=O.qs[r.i];
+        return `<tr><td class="n">${r.i+1}</td><td>${g.q}</td><td class="bad">${r.given}</td><td class="ok">${fmt(g.ans,g.kind)}</td></tr>`;}).join('')}</table>`
+    :'<p class="muted" style="margin:0">No wrong answers.</p>';
+
+  show('oresults');$('oresults').scrollTop=0;
+  const big=$('orNet');big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');
+  sFinish(newBest);
+}
+
 // ----- progress -----
+let PM='sprint';
+function setPM(m){
+  PM=m;
+  document.querySelectorAll('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.pm===m));
+  $('pSprint').hidden=m!=='sprint';$('pOpt').hidden=m!=='opt';
+  if(m==='opt')paintOptProgress();else paintProgress();
+}
+document.querySelectorAll('#pSeg button').forEach(b=>b.addEventListener('click',()=>setPM(b.dataset.pm)));
 function paintProgress(){
   const runs=defRuns(),byDay={};
   for(const r of runs)(byDay[dayKey(r.t)]??=[]).push(r.score);
@@ -362,23 +854,52 @@ function paintProgress(){
   $('pDays').innerHTML=keys.length?keys.map(k=>{const s=byDay[k];const dt=new Date(k.replace(/-/g,'/'));
     return `<tr><td>${dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</td><td class="r">best ${Math.max(...s)} · avg ${Math.round(s.reduce((a,b)=>a+b,0)/s.length)} · ${s.length} run${s.length>1?'s':''}</td></tr>`;}).join(''):'<tr><td class="muted">No runs yet.</td></tr>';
 }
+function paintOptProgress(){
+  const runs=OH.filter(h=>h.full),last5=runs.slice(-5),last20=runs.slice(-20);
+  $('poBest').textContent=runs.length?Math.max(...runs.map(r=>r.net)):'–';
+  $('poAvg').textContent=last5.length?Math.round(avg(last5.map(r=>r.net))):'–';
+  $('poRuns').textContent=runs.length;
+  const slots=Array(20-last20.length).fill(null).concat(last20);
+  $('poChart').innerHTML=slots.map(r=>r?`<div class="${r.net>=PASS?'today':''}" style="height:${Math.max(3,Math.min(100,r.net/OQ*100))}%"></div>`:'<div class="empty" style="height:2%"></div>').join('');
+  $('poPL').style.bottom=(PASS/OQ*100)+'%';
+  const agg={};for(const r of last5)for(const[c,[k,a,ms,n]]of Object.entries(r.cats||{})){const x=(agg[c]??=[0,0,0,0]);x[0]+=k;x[1]+=a;x[2]+=ms;x[3]+=n;}
+  const rows=Object.entries(agg).map(([c,[k,a,ms,n]])=>({c,acc:a?k/a:0,a,s:ms/n/1000})).sort((x,y)=>x.acc-y.acc||y.s-x.s);
+  $('poCats').innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${CATS[r.c]}${i===0&&rows.length>1?' <span style="color:var(--acc)">← weakest</span>':''}</td><td class="r">${Math.round(r.acc*100)}% · ${r.s.toFixed(1)} s</td></tr>`).join(''):'<tr><td class="muted">No tests yet.</td></tr>';
+  $('poRecent').innerHTML=runs.length?runs.slice(-12).reverse().map(r=>{const dt=new Date(r.t);
+    return `<tr><td>${dt.toLocaleDateString(undefined,{month:'short',day:'numeric'})} ${dt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</td><td class="r"><b style="color:var(--text)">${r.net}</b> · ${r.correct}✓ ${r.wrong}✗ · ${r.mode==='mc'?'MC':'typed'} ${r.pen?'−'+r.pen:'±0'}</td></tr>`;}).join(''):'<tr><td class="muted">No tests yet.</td></tr>';
+}
 
 // ----- input -----
-const pad=$('pad');
-pad.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();b.classList.add('p');press(b.dataset.k);});
-const clr=()=>pad.querySelectorAll('.p').forEach(b=>b.classList.remove('p'));
-['pointerup','pointercancel','pointerleave'].forEach(t=>pad.addEventListener(t,clr));
-$('startBtn').addEventListener('click',start);$('againBtn').addEventListener('click',start);$('quitBtn').addEventListener('click',quit);
+const pressable=(el,fn)=>{
+  el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();b.classList.add('p');fn(b);});
+  const clr=()=>el.querySelectorAll('.p').forEach(b=>b.classList.remove('p'));
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,clr));
+};
+pressable($('pad'),b=>press(b.dataset.k));
+pressable($('oOpts'),b=>oPick(+b.dataset.o));
+pressable($('oPad'),b=>oKey(b.dataset.k));
+$('startBtn').addEventListener('click',()=>MODE==='opt'?oStart():start());
+$('againBtn').addEventListener('click',start);$('quitBtn').addEventListener('click',quit);
+$('oAgain').addEventListener('click',oStart);$('oQuit').addEventListener('click',oQuit);$('oSkip').addEventListener('click',oSkip);
 document.addEventListener('keydown',e=>{
-  const on=id=>$(id).classList.contains('on');
-  if(on('game')){if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('B');else if(e.key==='Escape')quit();e.preventDefault();}
-  else if(e.key==='Enter'&&(on('home')||on('results'))){e.preventDefault();start();}
+  const on=id=>$(id).classList.contains('on'),k=e.key;
+  if(on('game')){if(/^[0-9]$/.test(k))press(k);else if(k==='Backspace')press('B');else if(k==='Escape')quit();e.preventDefault();}
+  else if(on('ogame')){
+    if(k==='Escape')oQuit();
+    else if(O&&O.set.mode==='mc'){const m=k.length!==1?-1:'1234'.includes(k)?'1234'.indexOf(k):'abcd'.indexOf(k.toLowerCase());if(m>=0)oPick(m);else if(k==='s'||k==='S')oSkip();}
+    else if(/^[0-9./-]$/.test(k))oKey(k);else if(k==='Backspace')oKey('B');else if(k==='Enter')oKey('go');else if(k==='Tab')oSkip();
+    e.preventDefault();
+  }
+  else if(k==='Enter'&&on('home')){e.preventDefault();MODE==='opt'?oStart():start();}
+  else if(k==='Enter'&&on('results')){e.preventDefault();start();}
+  else if(k==='Enter'&&on('oresults')){e.preventDefault();oStart();}
 });
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(G)tick();});
+document.addEventListener('visibilitychange',()=>{if(G)tick();if(O&&!O.done)oTick();});
 
-paintSettings();
+paintSettings();paintOpt();setMode(MODE);
+if(/[?&]debug\b/.test(location.search))window.__opt={buildTest,distract,checkTyped,fmt,GEN,R};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
